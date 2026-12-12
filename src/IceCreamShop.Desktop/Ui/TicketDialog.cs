@@ -26,7 +26,7 @@ public sealed class TicketDialog : Form
         var subtitle = Theme.Label(
             $"{sale.SaleDate:dd/MM/yyyy HH:mm}  -  {sale.EmployeeName}",
             Theme.Body,
-            Color.FromArgb(203, 213, 225));
+            Theme.Ice);
         subtitle.Location = new Point(20, 44);
         header.Controls.Add(title);
         header.Controls.Add(subtitle);

@@ -7,15 +7,21 @@ namespace IceCreamShop.Desktop.Ui;
 /// </summary>
 public static class Theme
 {
-    public static readonly Color Ink = Color.FromArgb(15, 23, 42);
-    public static readonly Color Muted = Color.FromArgb(100, 116, 139);
-    public static readonly Color Accent = Color.FromArgb(14, 165, 233);
-    public static readonly Color AccentDark = Color.FromArgb(3, 105, 161);
+    // Paleta PolarScoop: noche polar, hielo y menta.
+    public static readonly Color Ink = Color.FromArgb(6, 42, 51);
+    public static readonly Color Peak = Color.FromArgb(14, 85, 97);
+    public static readonly Color Ice = Color.FromArgb(165, 232, 240);
+    public static readonly Color Muted = Color.FromArgb(84, 112, 122);
+    public static readonly Color Accent = Color.FromArgb(14, 116, 144);
+    public static readonly Color AccentDark = Color.FromArgb(21, 94, 117);
     public static readonly Color Surface = Color.White;
-    public static readonly Color Back = Color.FromArgb(241, 245, 249);
-    public static readonly Color Line = Color.FromArgb(226, 232, 240);
-    public static readonly Color Ok = Color.FromArgb(22, 163, 74);
+    public static readonly Color Back = Color.FromArgb(241, 247, 248);
+    public static readonly Color Line = Color.FromArgb(215, 231, 234);
+    public static readonly Color Ok = Color.FromArgb(14, 159, 110);
     public static readonly Color Danger = Color.FromArgb(220, 38, 38);
+    public static readonly Color SecondaryBg = Color.FromArgb(227, 239, 241);
+    public static readonly Color DangerBg = Color.FromArgb(254, 226, 226);
+    public static readonly Color RowAlt = Color.FromArgb(247, 251, 252);
 
     public static readonly Font Body = new("Segoe UI", 9.75f);
     public static readonly Font BodyBold = new("Segoe UI Semibold", 9.75f);
@@ -38,12 +44,12 @@ public static class Theme
 
     public static Button Secondary(string text)
     {
-        return MakeButton(text, Color.FromArgb(226, 232, 240), Ink);
+        return MakeButton(text, SecondaryBg, Ink);
     }
 
     public static Button DangerButton(string text)
     {
-        return MakeButton(text, Color.FromArgb(254, 226, 226), Danger);
+        return MakeButton(text, DangerBg, Danger);
     }
 
     private static Button MakeButton(string text, Color back, Color fore)
@@ -102,7 +108,9 @@ public static class Theme
         grid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Back;
         grid.ColumnHeadersHeight = 34;
         grid.RowTemplate.Height = 30;
-        grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(250, 251, 253);
+        grid.AlternatingRowsDefaultCellStyle.BackColor = RowAlt;
+        grid.DefaultCellStyle.SelectionBackColor = AccentDark;
+        grid.DefaultCellStyle.SelectionForeColor = Color.White;
 
         return grid;
     }

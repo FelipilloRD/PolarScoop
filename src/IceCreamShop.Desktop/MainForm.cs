@@ -55,7 +55,7 @@ public sealed class MainForm : Form
         var title = Theme.Label("PolarScoop", new Font("Segoe UI Semibold", 16f), Color.White);
         title.Location = new Point(24, 14);
 
-        var caption = Theme.Label("Control de Ventas de Helados", Theme.Body, Color.FromArgb(148, 163, 184));
+        var caption = Theme.Label("Control de Ventas de Helados", Theme.Body, Theme.Ice);
         caption.Location = new Point(26, 44);
 
         // El bloque de sesion y el boton van anclados a la derecha del encabezado.
@@ -69,7 +69,7 @@ public sealed class MainForm : Form
         var user = Theme.Label($"Usuario: {session.FullName}", Theme.Body, Color.White);
         user.Location = new Point(0, 12);
 
-        var role = Theme.Label($"Rol: {session.Role}", Theme.Body, Color.FromArgb(148, 163, 184));
+        var role = Theme.Label($"Rol: {session.Role}", Theme.Body, Theme.Ice);
         role.Location = new Point(0, 36);
 
         var newSale = Theme.Primary("+ Nueva venta");

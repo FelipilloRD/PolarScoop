@@ -35,13 +35,13 @@ public sealed class LoginForm : Form
         var title = Theme.Label("PolarScoop", Theme.Title, Color.White);
         title.Location = new Point(32, 40);
 
-        var subtitle = Theme.Label("Control de Ventas de Helados", Theme.Subtitle, Color.FromArgb(148, 163, 184));
+        var subtitle = Theme.Label("Control de Ventas de Helados", Theme.Subtitle, Theme.Ice);
         subtitle.Location = new Point(34, 82);
 
         var source = Theme.Label(
             $"Servidor: {Settings.ApiBaseUrl}",
             Theme.Body,
-            Color.FromArgb(125, 211, 252));
+            Theme.Ice);
         source.Location = new Point(34, 116);
 
         header.Controls.Add(title);
