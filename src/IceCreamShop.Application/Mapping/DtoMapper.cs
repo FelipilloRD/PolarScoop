@@ -73,7 +73,11 @@ public static class DtoMapper
         // El cambio solo existe en pagos en efectivo; con tarjeta queda en cero.
         var change = sale.Payment is CashPayment cash ? cash.Change : 0m;
         var method = sale.Payment?.Method ?? "Pending";
-        var paid = sale.Payment?.Amount ?? 0m;
+
+        // En efectivo se informa lo que entrego el cliente; en tarjeta, el monto cobrado.
+        var paid = sale.Payment is CashPayment cashPayment
+            ? cashPayment.ReceivedAmount
+            : sale.Payment?.Amount ?? 0m;
 
         return new SaleDto(
             sale.Id,
