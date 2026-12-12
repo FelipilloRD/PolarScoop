@@ -11,8 +11,7 @@ secuencia de una venta.
 ```mermaid
 flowchart TD
     W[Desktop<br/>WinForms: tablero, catalogos, caja] --> CL
-    C[ConsoleClient<br/>menus y tiquete] --> CL
-    CL[Client<br/>ApiClient compartido] -->|HTTP + JSON + token| A[Api<br/>endpoints REST]
+    CL[Client<br/>ApiClient] -->|HTTP + JSON + token| A[Api<br/>endpoints REST]
     A --> AP[Application<br/>servicios y reglas]
     AP --> D[Domain<br/>entidades y POO]
     AP --> I[Infrastructure<br/>EF Core y repositorios]
@@ -21,12 +20,8 @@ flowchart TD
 ```
 
 Regla de dependencia: las flechas van siempre hacia abajo. El dominio no conoce a nadie.
-Ningun cliente conoce la base de datos; los dos comparten el mismo `ApiClient`, asi que la
-logica de red y de errores vive en un solo lugar.
-
-Las dos interfaces son intercambiables porque hablan el mismo contrato REST: la de escritorio
-es la presentacion del sistema, la de consola queda como respaldo para maquinas sin entorno
-grafico.
+La ventana no conoce la base de datos ni arma peticiones HTTP a mano: todo pasa por `ApiClient`,
+asi que la logica de red y de errores vive en un solo lugar.
 
 ## 2. Diagrama de clases
 
@@ -299,7 +294,7 @@ y tarjeta con `PaymentType`. Una sola tabla por jerarquia, sin duplicar columnas
 ```mermaid
 sequenceDiagram
     actor Cajero
-    participant Cliente as ConsoleClient
+    participant Cliente as Desktop
     participant Api as Api REST
     participant Servicio as SaleService
     participant Dominio as Sale + Product
@@ -387,19 +382,14 @@ IceCreamShop.Desktop
 |-- LoginForm.cs
 |-- MainForm.cs (pestanas: Tablero, Sabores, Productos, Ventas, Clientes)
 `-- Ui/ (Theme, InputDialog, SaleForm)
-
-IceCreamShop.ConsoleClient
-|-- Program.cs (top-level statements)
-`-- Ui/ (ConsoleHelper, ShopConsoleApp, Settings)
 ```
 
 ## 7. Decisiones tecnicas y su motivo
 
 | Decision | Motivo | Alternativa descartada |
 |---|---|---|
-| Aplicacion de escritorio WinForms como presentacion | El sistema es de mostrador: tablero, tablas y botones se explican solos | Solo consola: menos legible para el usuario final |
-| Cliente de consola conservado | Sirve como respaldo y demuestra que la API es independiente de la interfaz | Eliminarlo: se pierde la prueba de que las capas estan desacopladas |
-| `IceCreamShop.Client` compartido | Un solo lugar para rutas, token y manejo de errores HTTP | Copiar el cliente en cada interfaz: se desincronizan |
+| Aplicacion de escritorio WinForms | El sistema es de mostrador: tablero, tablas y botones se explican solos | Consola: menos legible para el usuario final |
+| `IceCreamShop.Client` aparte | Un solo lugar para rutas, token y manejo de errores HTTP | Peticiones armadas dentro de cada formulario: se desincronizan |
 | La app de escritorio levanta la API sola | Doble clic y listo, sin abrir terminales | Pedirle al usuario que arranque el servidor a mano |
 | API REST intermedia | Separa el cliente de la base; permite dos cajas en la misma base | Cliente que habla directo con SQL: no es distribuido |
 | EF Core con SQL Server LocalDB | Base real, sin instalar servidor aparte | MySQL: no estaba instalado en el equipo |

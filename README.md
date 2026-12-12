@@ -14,41 +14,41 @@ Una heladeria vende helados por bolas y bebidas. Hoy el control se lleva en pape
 provoca tres problemas: no se sabe cuanto quedo de cada sabor, no hay historial confiable de
 ventas y las multas o descuentos se aplican de memoria.
 
-Este sistema resuelve eso con una aplicacion de escritorio (ventanas, tablas y botones) y un
-cliente de consola, ambos hablando con el mismo servidor por HTTP. El servidor es el unico que
-toca la base de datos, aplica las reglas y calcula los precios.
+Este sistema resuelve eso con una aplicacion de escritorio (ventanas, tablas y botones) que habla
+con un servidor por HTTP. El servidor es el unico que toca la base de datos, aplica las reglas y
+calcula los precios.
 
 ## 2. Arquitectura
 
 Arquitectura distribuida en capas. Cada capa solo conoce la de abajo.
 
 ```
-+----------------------+   +----------------------+        HTTP/JSON
-| IceCreamShop.Desktop |   | ConsoleClient        |  -------------------->  +---------------------------+
-| (WinForms, ventanas) |   | (consola, menus)     |  <--------------------  |    IceCreamShop.Api       |
-+----------+-----------+   +----------+-----------+     token de sesion     |  (servidor REST, Kestrel) |
-           |                          |                                    +-------------+-------------+
-           `----------> IceCreamShop.Client <---------------------------------------------+
-                        (ApiClient + Settings, codigo HTTP compartido)                   |
-                                                                              +------------v-------------+
-                                                                              | IceCreamShop.Application  |
-                                                                              |  reglas de negocio, DTOs  |
-                                                                              +------------+-------------+
-                                                                                           |
-                                                                              +------------v-------------+
-                                                                              |  IceCreamShop.Domain      |
-                                                                              |  entidades, POO pura      |
-                                                                              +------------+-------------+
-                                                                                           |
-                                                                              +------------v-------------+
-                                                                              | IceCreamShop.Infrastructure|
-                                                                              | EF Core + repositorios    |
-                                                                              +------------+-------------+
-                                                                                           |
-                                                                              +------------v-------------+
-                                                                              | SQL Server LocalDB        |
-                                                                              | base IceCreamShopDb       |
-                                                                              +---------------------------+
++----------------------+              HTTP/JSON
+| IceCreamShop.Desktop |  ------------------------------------>  +---------------------------+
+| (WinForms, ventanas) |  <------------------------------------  |    IceCreamShop.Api       |
++----------+-----------+            token de sesion             |  (servidor REST, Kestrel) |
+           |                                                    +-------------+-------------+
+           `---------> IceCreamShop.Client                                   |
+                       (ApiClient + Settings, codigo HTTP)                  |
+                                                              +--------------v------------+
+                                                              | IceCreamShop.Application  |
+                                                              |  reglas de negocio, DTOs  |
+                                                              +--------------+------------+
+                                                                             |
+                                                              +--------------v------------+
+                                                              |  IceCreamShop.Domain      |
+                                                              |  entidades, POO pura      |
+                                                              +--------------+------------+
+                                                                             |
+                                                              +--------------v------------+
+                                                              | IceCreamShop.Infrastructure|
+                                                              | EF Core + repositorios    |
+                                                              +--------------+------------+
+                                                                             |
+                                                              +--------------v------------+
+                                                              | SQL Server LocalDB        |
+                                                              | base IceCreamShopDb       |
+                                                              +---------------------------+
 ```
 
 | Proyecto | Responsabilidad | Depende de |
@@ -59,9 +59,9 @@ Arquitectura distribuida en capas. Cada capa solo conoce la de abajo.
 | `IceCreamShop.Api` | Endpoints REST, autenticacion por token, manejo de errores | Application, Infrastructure |
 | `IceCreamShop.Client` | Cliente HTTP reutilizable: sesion, errores, todos los endpoints | Application (solo DTOs) |
 | `IceCreamShop.Desktop` | Aplicacion de escritorio WinForms: acceso, tablero, catalogos, caja | Client, Application (solo DTOs) |
-| `IceCreamShop.ConsoleClient` | Interfaz de consola: login, menus, venta, reportes | Client, Application (solo DTOs) |
 
-Las dos interfaces usan el mismo `ApiClient`, asi que un endpoint nuevo se agrega una sola vez.
+La ventana nunca arma una peticion a mano: todo pasa por `ApiClient`, asi que un endpoint nuevo se
+agrega una sola vez.
 
 ## 3. Requisitos
 
@@ -115,38 +115,27 @@ cedulas ni documentos, asi que el sistema no los pide: el codigo del cliente (`C
 El boton **+ Nueva venta** abre la caja: catalogo a la izquierda, carrito y cobro a la derecha.
 La venta se confirma contra el servidor y muestra el tiquete.
 
-### Version de consola
+### Correr el servidor aparte
 
-`Abrir Consola.bat` hace lo mismo que la de escritorio, pero en modo texto. Es la version que
-se puede correr por SSH o en una maquina sin entorno grafico.
-
-Terminal 1 - servidor:
+La ventana levanta el servidor sola, pero tambien se puede dejar corriendo en una terminal:
 
 ```
 dotnet run --project src\IceCreamShop.Api
 ```
 
-Queda escuchando en `http://localhost:5199`.
-
-Terminal 2 - cliente de consola:
-
-```
-dotnet run --project src\IceCreamShop.ConsoleClient
-```
-
-Tambien hay accesos directos: `run-api.bat` y `run-client.bat`.
+Queda escuchando en `http://localhost:5199`. Tambien hay acceso directo: `run-api.bat`.
 
 ### Cambiar de servidor
 
-El cliente toma la URL de la variable de entorno `ICE_CREAM_API_URL`:
+La aplicacion toma la URL de la variable de entorno `ICE_CREAM_API_URL`:
 
 ```
 set ICE_CREAM_API_URL=http://192.168.1.50:5199
-dotnet run --project src\IceCreamShop.ConsoleClient
+src\IceCreamShop.Desktop\bin\Debug\net10.0-windows\IceCreamShop.Desktop.exe
 ```
 
 Eso permite que dos cajas en maquinas distintas usen el mismo servidor y la misma base:
-es la parte distribuida del proyecto. La aplicacion de escritorio respeta la misma variable.
+es la parte distribuida del proyecto.
 
 ### Cambiar de base de datos
 
@@ -245,7 +234,7 @@ Detalle completo con diagramas en `docs/02-diseno.md`.
 | Sobrecarga de metodos | `Sale.AddItem`, `Sale.ApplyDiscount`, `Sale.CalculateSubtotal`, `Product.CalculateLineTotal`, `Person.UpdateContact` |
 | Separacion en capas | Domain / Application / Infrastructure / Api / Client / Desktop / Console |
 | Conexion a base de datos | EF Core + SQL Server LocalDB |
-| Arquitectura distribuida | clientes HTTP (escritorio y consola) + API REST + token de sesion |
+| Arquitectura distribuida | cliente HTTP de escritorio + API REST + token de sesion |
 | Presentacion grafica | WinForms con tablero, tablas y formularios de caja |
 
 ## 8. Optimizacion aplicada
@@ -270,9 +259,7 @@ Proyecto final programacion 1/
 |-- IceCreamShop.slnx
 |-- README.md
 |-- Abrir Heladeria.bat
-|-- Abrir Consola.bat
 |-- run-api.bat
-|-- run-client.bat
 |-- docs/
 |   |-- 01-requisitos.md
 |   |-- 02-diseno.md
@@ -283,8 +270,7 @@ Proyecto final programacion 1/
     |-- IceCreamShop.Infrastructure/
     |-- IceCreamShop.Api/
     |-- IceCreamShop.Client/
-    |-- IceCreamShop.Desktop/
-    `-- IceCreamShop.ConsoleClient/
+    `-- IceCreamShop.Desktop/
 ```
 
 ## 10. Datos de prueba

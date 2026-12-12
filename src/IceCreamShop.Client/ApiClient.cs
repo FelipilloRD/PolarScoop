@@ -7,7 +7,7 @@ namespace IceCreamShop.Client;
 
 /// <summary>
 /// Cliente HTTP del servidor. Es el unico punto que conoce la URL de la API.
-/// Lo comparten la consola y la app de escritorio.
+/// Lo usa la aplicacion de escritorio.
 /// </summary>
 public sealed class ApiClient
 {

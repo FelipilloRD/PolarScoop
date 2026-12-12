@@ -71,14 +71,15 @@
 
 <section class="slide">
   <h2>Arquitectura</h2>
-  <p>Cliente de consola -> API REST -> Servicios -> Dominio -> EF Core -> SQL Server LocalDB</p>
+  <p>Aplicacion de escritorio -> API REST -> Servicios -> Dominio -> EF Core -> SQL Server LocalDB</p>
   <table>
     <tr><th>Capa</th><th>Responsabilidad</th></tr>
     <tr><td>Domain</td><td>Entidades y reglas propias del objeto</td></tr>
     <tr><td>Application</td><td>Servicios, DTO y sesiones</td></tr>
     <tr><td>Infrastructure</td><td>EF Core, repositorios, siembra</td></tr>
     <tr><td>Api</td><td>Endpoints REST y token</td></tr>
-    <tr><td>ConsoleClient</td><td>Caja: login, menus, venta, reportes</td></tr>
+    <tr><td>Client</td><td>Cliente HTTP: rutas, token y errores</td></tr>
+    <tr><td>Desktop</td><td>Ventanas: acceso, tablero, catalogos, caja</td></tr>
   </table>
 </section>
 

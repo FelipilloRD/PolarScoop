@@ -140,7 +140,7 @@ Fuera de alcance (declarado, no se implementa):
 ### RNF-02 Arquitectura
 
 - Codigo separado en cuatro capas: Domain, Application, Infrastructure y Api.
-- El cliente de consola solo depende de los DTO: no conoce la base ni EF Core.
+- La aplicacion solo depende de los DTO: no conoce la base ni EF Core.
 - La comunicacion cliente-servidor es HTTP con JSON y token de sesion.
 
 ### RNF-03 Rendimiento
@@ -222,5 +222,5 @@ El proyecto se considera terminado cuando:
 4. Vender un helado baja el stock del producto y las bolas del sabor.
 5. Intentar vender sin existencia muestra un error de negocio, no un fallo tecnico.
 6. El tablero del dia refleja las ventas registradas.
-7. El cliente de consola no puede hacer nada sin token.
+7. La aplicacion no puede hacer nada sin token.
 8. El sistema solo termina cuando el usuario decide salir.

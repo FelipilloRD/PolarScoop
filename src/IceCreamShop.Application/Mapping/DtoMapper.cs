@@ -5,7 +5,7 @@ using IceCreamShop.Domain.Enums;
 namespace IceCreamShop.Application.Mapping;
 
 /// <summary>
-/// Conversion de entidades a DTO. Un solo lugar para que la API y la consola
+/// Conversion de entidades a DTO. Un solo lugar para que la API y la aplicacion
 /// muestren exactamente los mismos datos.
 /// </summary>
 public static class DtoMapper
