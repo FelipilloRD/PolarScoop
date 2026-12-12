@@ -233,7 +233,7 @@ Detalle completo con diagramas en `docs/02-diseno.md`.
 | Interfaz | `IDiscountable` en `Customer` y `Employee` |
 | Sobrecarga de constructores | `Customer`, `Employee`, `Flavor`, `IceCreamProduct`, `Beverage`, `CardPayment`, `Sale` |
 | Sobrecarga de métodos | `Sale.AddItem`, `Sale.ApplyDiscount`, `Sale.CalculateSubtotal`, `Product.CalculateLineTotal`, `Person.UpdateContact` |
-| Separación en capas | Domain / Application / Infrastructure / Api / Client / Desktop / Console |
+| Separación en capas | Domain / Application / Infrastructure / Api / Client / Desktop |
 | Conexión a base de datos | EF Core + SQL Server LocalDB |
 | Arquitectura distribuida | cliente HTTP de escritorio + API REST + token de sesión |
 | Presentación gráfica | WinForms con tablero, tablas y formularios de caja |
