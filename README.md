@@ -98,13 +98,16 @@ Credenciales de demostración:
 | `admin` | `admin123` | Manager |
 | `cajero` | `cajero123` | Cashier |
 
+El cajero cobra, consulta el catálogo y las ventas. Crear, reponer, cambiar precio, activar y
+eliminar del catálogo es del Manager: el botón no aparece y la API responde 403 si se intenta igual.
+
 ### Qué trae la ventana principal
 
 | Pestaña | Contenido |
 |---|---|
 | Tablero | Ventas del día, tickets, promedio, productos activos, stock bajo y sabor más vendido |
-| Sabores | Listar, crear, reponer bolas, activar o desactivar |
-| Productos | Buscar, crear helado, crear bebida, reponer, cambiar precio, activar o desactivar |
+| Sabores | Listar, crear, reponer bolas, activar o desactivar (crear, reponer y disponibilidad: Manager) |
+| Productos | Buscar, crear helado, crear bebida, reponer, cambiar precio, activar o desactivar, eliminar (todo salvo buscar: Manager) |
 | Ventas | Ventas de una fecha con total del día y detalle del ticket |
 | Clientes | Buscar, crear y subir de nivel |
 

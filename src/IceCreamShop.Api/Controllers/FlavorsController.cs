@@ -1,3 +1,4 @@
+using IceCreamShop.Api.Security;
 using IceCreamShop.Application.Dtos;
 using IceCreamShop.Application.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -24,6 +25,7 @@ public sealed class FlavorsController : ControllerBase
         return Ok(await _flavorService.GetFlavorsAsync(onlyAvailable));
     }
 
+    [ManagerOnly]
     [HttpPost]
     public async Task<ActionResult<FlavorDto>> Create([FromBody] CreateFlavorRequest request)
     {
@@ -32,12 +34,14 @@ public sealed class FlavorsController : ControllerBase
         return CreatedAtAction(nameof(GetAll), new { id = flavor.Id }, flavor);
     }
 
+    [ManagerOnly]
     [HttpPost("{id:int}/restock")]
     public async Task<ActionResult<FlavorDto>> Restock(int id, [FromBody] RestockFlavorRequest request)
     {
         return Ok(await _flavorService.RestockAsync(id, request.Scoops));
     }
 
+    [ManagerOnly]
     [HttpPatch("{id:int}/availability")]
     public async Task<ActionResult<FlavorDto>> SetAvailability(int id, [FromQuery] bool available)
     {

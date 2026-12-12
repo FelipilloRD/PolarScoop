@@ -12,6 +12,7 @@ public sealed class MainForm : Form
 {
     private readonly ApiClient _api;
     private readonly LoginResponse _session;
+    private readonly bool _isManager;
 
     private readonly Label _salesValue;
     private readonly Label _ticketsValue;
@@ -36,6 +37,9 @@ public sealed class MainForm : Form
     {
         _api = api;
         _session = session;
+
+        // El cajero cobra y consulta; el catalogo lo administra el manager.
+        _isManager = string.Equals(session.Role, "Manager", StringComparison.OrdinalIgnoreCase);
 
         Theme.Apply(this);
         Text = $"PolarScoop - {session.FullName} ({session.Role})";
@@ -129,6 +133,12 @@ public sealed class MainForm : Form
         ((Button)flavorButtons.Controls[2]).Click += async (_, _) => await RunAsync(RestockFlavorAsync);
         ((Button)flavorButtons.Controls[3]).Click += async (_, _) => await RunAsync(ToggleFlavorAsync);
 
+        // Sin rol de manager no se edita el catalogo: los botones de alta y reposicion no aparecen.
+        if (!_isManager)
+        {
+            HideControls(flavorButtons.Controls[1], flavorButtons.Controls[2], flavorButtons.Controls[3]);
+        }
+
         flavors.Controls.Add(TabLayout(flavorButtons, _flavorsGrid));
 
         // Productos
@@ -152,6 +162,18 @@ public sealed class MainForm : Form
         ((Button)productButtons.Controls[7]).Click += async (_, _) => await RunAsync(ChangePriceAsync);
         ((Button)productButtons.Controls[8]).Click += async (_, _) => await RunAsync(ToggleProductAsync);
         ((Button)productButtons.Controls[9]).Click += async (_, _) => await RunAsync(DeleteProductAsync);
+
+        // Alta, reposicion, precio, disponibilidad y borrado quedan para el manager.
+        if (!_isManager)
+        {
+            HideControls(
+                productButtons.Controls[4],
+                productButtons.Controls[5],
+                productButtons.Controls[6],
+                productButtons.Controls[7],
+                productButtons.Controls[8],
+                productButtons.Controls[9]);
+        }
         _productSearch.KeyDown += async (_, e) =>
         {
             if (e.KeyCode == Keys.Enter)
@@ -727,6 +749,15 @@ public sealed class MainForm : Form
         bar.Controls.AddRange(controls);
 
         return bar;
+    }
+
+    // Oculta acciones que no le tocan al rol de la sesion sin mover los indices del arreglo.
+    private static void HideControls(params Control[] controls)
+    {
+        foreach (var control in controls)
+        {
+            control.Visible = false;
+        }
     }
 
     private static TableLayoutPanel TabLayout(Control toolbar, Control grid)
