@@ -1,7 +1,7 @@
-# Diseno del Sistema
+# Diseño del Sistema
 ## PolarScoop - Control de Ventas de Helados
 
-Este documento explica como esta construido el sistema: capas, clases, base de datos y
+Este documento explica cómo está construido el sistema: capas, clases, base de datos y
 secuencia de una venta.
 
 ---
@@ -21,7 +21,7 @@ flowchart TD
 
 Regla de dependencia: las flechas van siempre hacia abajo. El dominio no conoce a nadie.
 La ventana no conoce la base de datos ni arma peticiones HTTP a mano: todo pasa por `ApiClient`,
-asi que la logica de red y de errores vive en un solo lugar.
+así que la lógica de red y de errores vive en un solo lugar.
 
 ## 2. Diagrama de clases
 
@@ -179,14 +179,14 @@ classDiagram
     Sale "1" -- "1" Payment
 ```
 
-### Por que estas clases
+### Por qué estas clases
 
-- `Person` es abstracta porque una persona generica no opera el sistema: o es cliente o es
+- `Person` es abstracta porque una persona genérica no opera el sistema: o es cliente o es
   empleado, y cada una responde distinto.
 - `Product` es abstracta porque solo se vende un helado o una bebida; el precio final se
   calcula distinto en cada una.
 - `Payment` es abstracta porque el efectivo y la tarjeta no cobran igual: uno da cambio, la
-  otra retiene comision.
+  otra retiene comisión.
 - `IDiscountable` separa "quien tiene descuento" de "que descuento tiene", sin importar si es
   cliente o empleado.
 
@@ -274,20 +274,20 @@ erDiagram
     SALES ||--|| PAYMENTS : "se cobra con"
 ```
 
-Herencia TPH (tabla por jerarquia): `People` guarda clientes y empleados con la columna
+Herencia TPH (tabla por jerarquía): `People` guarda clientes y empleados con la columna
 `PersonType`; `Products` guarda helados y bebidas con `ProductType`; `Payments` guarda efectivo
-y tarjeta con `PaymentType`. Una sola tabla por jerarquia, sin duplicar columnas.
+y tarjeta con `PaymentType`. Una sola tabla por jerarquía, sin duplicar columnas.
 
-### Indices
+### Índices
 
-| Tabla | Indice | Motivo |
+| Tabla | Índice | Motivo |
 |---|---|---|
-| `Sales` | `SaleDate` | reportes del dia |
-| `SaleItems` | `SaleId` | traer lineas de una venta |
-| `Products` | `Code` unico | buscar por codigo en caja |
-| `Flavors` | `Name` unico | evitar sabores repetidos |
-| `People` | `Code` unico | identificador interno unico de personas |
-| `People` | `Username` unico | login sin ambiguedad |
+| `Sales` | `SaleDate` | reportes del día |
+| `SaleItems` | `SaleId` | traer líneas de una venta |
+| `Products` | `Code` único | buscar por código en caja |
+| `Flavors` | `Name` único | evitar sabores repetidos |
+| `People` | `Code` único | identificador interno único de personas |
+| `People` | `Username` único | login sin ambigüedad |
 
 ## 4. Secuencia: registrar una venta
 
@@ -384,32 +384,32 @@ IceCreamShop.Desktop
 `-- Ui/ (Theme, InputDialog, SaleForm)
 ```
 
-## 7. Decisiones tecnicas y su motivo
+## 7. Decisiones técnicas y su motivo
 
-| Decision | Motivo | Alternativa descartada |
+| Decisión | Motivo | Alternativa descartada |
 |---|---|---|
-| Aplicacion de escritorio WinForms | El sistema es de mostrador: tablero, tablas y botones se explican solos | Consola: menos legible para el usuario final |
+| Aplicación de escritorio WinForms | El sistema es de mostrador: tablero, tablas y botones se explican solos | Consola: menos legible para el usuario final |
 | `IceCreamShop.Client` aparte | Un solo lugar para rutas, token y manejo de errores HTTP | Peticiones armadas dentro de cada formulario: se desincronizan |
 | La app de escritorio levanta la API sola | Doble clic y listo, sin abrir terminales | Pedirle al usuario que arranque el servidor a mano |
 | API REST intermedia | Separa el cliente de la base; permite dos cajas en la misma base | Cliente que habla directo con SQL: no es distribuido |
 | EF Core con SQL Server LocalDB | Base real, sin instalar servidor aparte | MySQL: no estaba instalado en el equipo |
-| Herencia TPH | Una tabla por jerarquia, simple de leer y consultar | TPT: mas tablas, mas joins |
-| Totales persistidos en `Sales` | El reporte diario no tiene que recalcular lineas | Calcular en memoria: mas lento con muchos datos |
-| Token en memoria | Simple y suficiente para una demo distribuida | JWT firmado: mas codigo, mismo resultado en el aula |
+| Herencia TPH | Una tabla por jerarquía, simple de leer y consultar | TPT: más tablas, más joins |
+| Totales persistidos en `Sales` | El reporte diario no tiene que recalcular líneas | Calcular en memoria: más lento con muchos datos |
+| Token en memoria | Simple y suficiente para una demo distribuida | JWT firmado: más código, mismo resultado en el aula |
 | `decimal` para dinero | Evita errores de redondeo de `double` | `double`: no se usa nunca para dinero |
-| Calculo de totales en el servidor | El cliente no puede inventar precios | Calcular en el cliente: riesgo de manipulacion |
+| Cálculo de totales en el servidor | El cliente no puede inventar precios | Calcular en el cliente: riesgo de manipulación |
 
-## 8. Como se manejan los errores
+## 8. Cómo se manejan los errores
 
 1. El dominio lanza `ValidationException`, `BusinessRuleException` o `NotFoundException`.
 2. La API las traduce: 400, 409 y 404 respectivamente, con `{ "error": "mensaje" }`.
-3. El cliente muestra ese mensaje en rojo y vuelve al menu. El programa nunca se cierra por un
+3. El cliente muestra ese mensaje en rojo y vuelve al menú. El programa nunca se cierra por un
    error de negocio.
 
-## 9. Optimizacion medida
+## 9. Optimización medida
 
 - Reporte diario: `SELECT SUM(Total) FROM Sales WHERE SaleDate ...` en vez de cargar todas las
-  lineas. Una sola consulta agregada.
-- Listado de ventas: `Include` de lineas, cliente, empleado y pago en una consulta.
+  líneas. Una sola consulta agregada.
+- Listado de ventas: `Include` de líneas, cliente, empleado y pago en una consulta.
 - Lecturas con `AsNoTracking` y contexto en pool.
-- Venta: un `SaveChanges` para venta, lineas, pago y descuento de stock.
+- Venta: un `SaveChanges` para venta, líneas, pago y descuento de stock.
