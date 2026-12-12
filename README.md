@@ -262,8 +262,7 @@ Proyecto final programacion 1/
 |-- run-api.bat
 |-- docs/
 |   |-- 01-requisitos.md
-|   |-- 02-diseno.md
-|   `-- presentacion.html
+|   `-- 02-diseno.md
 `-- src/
     |-- IceCreamShop.Domain/
     |-- IceCreamShop.Application/
