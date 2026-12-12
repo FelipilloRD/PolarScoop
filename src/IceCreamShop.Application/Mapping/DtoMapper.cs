@@ -26,7 +26,7 @@ public static class DtoMapper
         var detail = product switch
         {
             IceCreamProduct iceCream =>
-                $"{iceCream.Scoops} bolas | {iceCream.Presentation} | {iceCream.Flavor?.Name ?? "No flavor"}",
+                $"{iceCream.Scoops} bolas | {iceCream.Presentation} | {iceCream.Flavor?.Name ?? "Sin sabor"}",
             Beverage beverage => $"{beverage.Brand} | {beverage.VolumeMl} ml",
             _ => product.ProductKind
         };
@@ -72,7 +72,7 @@ public static class DtoMapper
     {
         // El cambio solo existe en pagos en efectivo; con tarjeta queda en cero.
         var change = sale.Payment is CashPayment cash ? cash.Change : 0m;
-        var method = sale.Payment?.Method ?? "Pending";
+        var method = PaymentName(sale.Payment);
 
         // En efectivo se informa lo que entrego el cliente; en tarjeta, el monto cobrado.
         var paid = sale.Payment is CashPayment cashPayment
@@ -83,9 +83,9 @@ public static class DtoMapper
             sale.Id,
             sale.Number,
             sale.SaleDate,
-            sale.Status.ToString(),
-            sale.Customer?.FullName ?? "Walk-in customer",
-            sale.Employee?.FullName ?? "Unknown",
+            StatusName(sale.Status),
+            sale.Customer?.FullName ?? "Cliente de paso",
+            sale.Employee?.FullName ?? "Sin empleado",
             sale.Subtotal,
             sale.DiscountAmount,
             sale.Tax,
@@ -94,6 +94,28 @@ public static class DtoMapper
             paid,
             change,
             sale.Items.Select(item => item.ToDto()).ToList());
+    }
+
+    // El medio de pago se guarda en ingles; la ventana lo muestra en espanol.
+    private static string PaymentName(Payment? payment)
+    {
+        return payment?.Method switch
+        {
+            "Cash" => "Efectivo",
+            "Card" => "Tarjeta",
+            null => "Pendiente",
+            var other => other
+        };
+    }
+
+    private static string StatusName(SaleStatus status)
+    {
+        return status switch
+        {
+            SaleStatus.Paid => "Pagada",
+            SaleStatus.Cancelled => "Anulada",
+            _ => "Abierta"
+        };
     }
 
     public static CustomerType ParseCustomerType(string? value)
