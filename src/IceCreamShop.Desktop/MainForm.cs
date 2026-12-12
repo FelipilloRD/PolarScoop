@@ -135,7 +135,8 @@ public sealed class MainForm : Form
             Theme.Secondary("Nueva bebida"),
             Theme.Secondary("Reponer"),
             Theme.Secondary("Cambiar precio"),
-            Theme.Secondary("Activar / desactivar"));
+            Theme.Secondary("Activar / desactivar"),
+            Theme.Secondary("Eliminar producto"));
         ((Button)productButtons.Controls[2]).Click += async (_, _) => await RunAsync(() => LoadProductsAsync(_productSearch.Text));
         ((Button)productButtons.Controls[3]).Click += async (_, _) => await RunAsync(() => LoadProductsAsync(null));
         ((Button)productButtons.Controls[4]).Click += async (_, _) => await RunAsync(CreateIceCreamAsync);
@@ -143,6 +144,7 @@ public sealed class MainForm : Form
         ((Button)productButtons.Controls[6]).Click += async (_, _) => await RunAsync(RestockProductAsync);
         ((Button)productButtons.Controls[7]).Click += async (_, _) => await RunAsync(ChangePriceAsync);
         ((Button)productButtons.Controls[8]).Click += async (_, _) => await RunAsync(ToggleProductAsync);
+        ((Button)productButtons.Controls[9]).Click += async (_, _) => await RunAsync(DeleteProductAsync);
         _productSearch.KeyDown += async (_, e) =>
         {
             if (e.KeyCode == Keys.Enter)
@@ -531,6 +533,28 @@ public sealed class MainForm : Form
         var product = await _api.SetProductActiveAsync(id, active);
 
         Theme.Info(this, $"{product.Name} ahora esta {(product.IsActive ? "activo" : "inactivo")}.");
+        await LoadProductsAsync(null);
+    }
+
+    private async Task DeleteProductAsync()
+    {
+        if (!TrySelectedId(_productsGrid, out var id))
+        {
+            Theme.Error(this, "Selecciona un producto de la tabla.");
+            return;
+        }
+
+        var name = _productsGrid.CurrentRow!.Cells[2].Value?.ToString() ?? "el producto";
+
+        if (!Theme.Confirm(this, $"Eliminar '{name}' del catalogo? No se puede deshacer."))
+        {
+            return;
+        }
+
+        // El servidor rechaza el borrado si el producto ya tiene ventas.
+        var product = await _api.DeleteProductAsync(id);
+
+        Theme.Info(this, $"{product.Name} se elimino del catalogo.");
         await LoadProductsAsync(null);
     }
 

@@ -98,6 +98,7 @@ Fuera de alcance (declarado, no se implementa):
 - RF-03.3 El sistema calcula el precio final: precio base + bolas extra + costo del sabor.
 - RF-03.4 Reponer existencia, cambiar precio y activar o desactivar un producto.
 - RF-03.5 Un producto inactivo no puede venderse.
+- RF-03.6 Eliminar un producto del catalogo solo si nunca se ha vendido; si tiene ventas, el sistema pide desactivarlo.
 
 ### RF-04 Clientes
 

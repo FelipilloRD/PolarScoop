@@ -19,5 +19,10 @@ public interface IProductRepository
 
     Task UpdateAsync(Product product);
 
+    // Indica si el producto aparece en alguna linea de venta ya registrada.
+    Task<bool> HasSaleItemsAsync(int productId);
+
+    Task DeleteAsync(Product product);
+
     Task SaveAsync();
 }

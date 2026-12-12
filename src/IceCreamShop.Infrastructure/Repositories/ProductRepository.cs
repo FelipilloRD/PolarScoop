@@ -74,6 +74,18 @@ public sealed class ProductRepository : IProductRepository
         return Task.CompletedTask;
     }
 
+    public Task<bool> HasSaleItemsAsync(int productId)
+    {
+        return _context.SaleItems.AnyAsync(item => item.ProductId == productId);
+    }
+
+    public Task DeleteAsync(Product product)
+    {
+        _context.Products.Remove(product);
+
+        return Task.CompletedTask;
+    }
+
     public Task SaveAsync()
     {
         return _context.SaveChangesAsync();

@@ -116,4 +116,23 @@ public sealed class ProductService
 
         return product.ToDto();
     }
+
+    // Solo se borra un producto que nunca se vendio: la venta guarda su historia.
+    public async Task<ProductDto> DeleteProductAsync(int id)
+    {
+        var product = await _products.GetByIdAsync(id) ?? throw new NotFoundException("el producto", id);
+
+        if (await _products.HasSaleItemsAsync(id))
+        {
+            throw new BusinessRuleException(
+                $"No se puede eliminar: '{product.Name}' tiene ventas registradas. Desactivalo en vez de borrarlo.");
+        }
+
+        var deleted = product.ToDto();
+
+        await _products.DeleteAsync(product);
+        await _products.SaveAsync();
+
+        return deleted;
+    }
 }

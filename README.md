@@ -169,6 +169,7 @@ Todos exigen `Authorization: Bearer <token>`, menos el login.
 | POST | `/api/products/{id}/restock` | Reponer unidades |
 | PUT | `/api/products/{id}/price` | Cambiar precio |
 | PATCH | `/api/products/{id}/active?active=` | Activar o desactivar |
+| DELETE | `/api/products/{id}` | Eliminar un producto sin ventas |
 | GET | `/api/customers?term=` | Listar o buscar clientes |
 | POST | `/api/customers` | Crear cliente |
 | PATCH | `/api/customers/{id}/level?level=` | Subir de nivel |

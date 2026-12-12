@@ -62,4 +62,10 @@ public sealed class ProductsController : ControllerBase
     {
         return Ok(await _productService.SetActiveAsync(id, active));
     }
+
+    [HttpDelete("{id:int}")]
+    public async Task<ActionResult<ProductDto>> Delete(int id)
+    {
+        return Ok(await _productService.DeleteProductAsync(id));
+    }
 }

@@ -103,6 +103,11 @@ public sealed class ApiClient
         return PatchAsync<ProductDto>($"api/products/{id}/active?active={active.ToString().ToLower()}");
     }
 
+    public Task<ProductDto> DeleteProductAsync(int id)
+    {
+        return DeleteAsync<ProductDto>($"api/products/{id}");
+    }
+
     public Task<List<CustomerDto>> GetCustomersAsync(string? term = null)
     {
         var query = string.IsNullOrWhiteSpace(term) ? "api/customers" : $"api/customers?term={Uri.EscapeDataString(term)}";
@@ -157,6 +162,16 @@ public sealed class ApiClient
         GuardToken();
 
         var request = new HttpRequestMessage(HttpMethod.Patch, url);
+        var response = await _http.SendAsync(request);
+
+        return await ReadAsync<T>(response);
+    }
+
+    private async Task<T> DeleteAsync<T>(string url)
+    {
+        GuardToken();
+
+        var request = new HttpRequestMessage(HttpMethod.Delete, url);
         var response = await _http.SendAsync(request);
 
         return await ReadAsync<T>(response);
