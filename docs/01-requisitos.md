@@ -120,6 +120,7 @@ Fuera de alcance (declarado, no se implementa):
 - RF-05.8 Al cobrar, descontar existencia de productos y bolas de sabores.
 - RF-05.9 Emitir un tiquete con número, líneas, descuento, impuesto, total y cambio.
 - RF-05.10 Una venta cobrada no se puede modificar.
+- RF-05.11 Consultar el detalle de un tiquete ya emitido, con sus productos, cantidades, precios y totales.
 
 ### RF-06 Consultas y reportes
 

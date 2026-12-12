@@ -105,7 +105,7 @@ Credenciales de demostración:
 | Tablero | Ventas del día, tiquetes, promedio, productos activos, stock bajo y sabor más vendido |
 | Sabores | Listar, crear, reponer bolas, activar o desactivar |
 | Productos | Buscar, crear helado, crear bebida, reponer, cambiar precio, activar o desactivar |
-| Ventas | Ventas de una fecha con total del día |
+| Ventas | Ventas de una fecha con total del día y detalle del tiquete |
 | Clientes | Buscar, crear y subir de nivel |
 
 El alta de cliente pide solo nombre, apellido, teléfono y correo. La heladería no necesita

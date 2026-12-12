@@ -162,8 +162,11 @@ public sealed class MainForm : Form
             Theme.Label("Fecha:", Theme.BodyBold),
             _salesDate,
             Theme.Secondary("Ver ventas"),
+            Theme.Secondary("Ver tiquete"),
             _salesTotal);
         ((Button)salesButtons.Controls[2]).Click += async (_, _) => await RunAsync(LoadSalesAsync);
+        ((Button)salesButtons.Controls[3]).Click += (_, _) => ShowTicket();
+        _salesGrid.CellDoubleClick += (_, _) => ShowTicket();
 
         sales.Controls.Add(TabLayout(salesButtons, _salesGrid));
 
@@ -303,17 +306,32 @@ public sealed class MainForm : Form
         _salesGrid.Rows.Clear();
         foreach (var sale in sales)
         {
-            _salesGrid.Rows.Add(
+            var index = _salesGrid.Rows.Add(
                 sale.Number,
                 sale.SaleDate.ToString("HH:mm"),
                 sale.CustomerName,
                 sale.Lines.Sum(line => line.Quantity),
                 $"RD$ {sale.Total:N2}",
                 sale.PaymentMethod);
+
+            // El detalle del tiquete viaja pegado a la fila.
+            _salesGrid.Rows[index].Tag = sale;
         }
 
         _salesTotal.Text = $"Total del dia: RD$ {sales.Sum(sale => sale.Total):N2}";
         Say($"{sales.Count} ventas del {date:dd/MM/yyyy}.");
+    }
+
+    private void ShowTicket()
+    {
+        if (_salesGrid.CurrentRow?.Tag is not SaleDto sale)
+        {
+            Theme.Error(this, "Selecciona una venta de la tabla.");
+            return;
+        }
+
+        using var dialog = new TicketDialog(sale);
+        dialog.ShowDialog(this);
     }
 
     private async Task LoadCustomersAsync(string? term)
