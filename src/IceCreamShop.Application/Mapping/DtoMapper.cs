@@ -1,0 +1,109 @@
+using IceCreamShop.Application.Dtos;
+using IceCreamShop.Domain.Entities;
+using IceCreamShop.Domain.Enums;
+
+namespace IceCreamShop.Application.Mapping;
+
+/// <summary>
+/// Conversion de entidades a DTO. Un solo lugar para que la API y la consola
+/// muestren exactamente los mismos datos.
+/// </summary>
+public static class DtoMapper
+{
+    public static FlavorDto ToDto(this Flavor flavor)
+    {
+        return new FlavorDto(
+            flavor.Id,
+            flavor.Name,
+            flavor.Category.ToString(),
+            flavor.ExtraCost,
+            flavor.StockInScoops,
+            flavor.IsAvailable);
+    }
+
+    public static ProductDto ToDto(this Product product)
+    {
+        var detail = product switch
+        {
+            IceCreamProduct iceCream =>
+                $"{iceCream.Scoops} bolas | {iceCream.Presentation} | {iceCream.Flavor?.Name ?? "No flavor"}",
+            Beverage beverage => $"{beverage.Brand} | {beverage.VolumeMl} ml",
+            _ => product.ProductKind
+        };
+
+        var flavorId = product is IceCreamProduct iceCreamProduct ? iceCreamProduct.FlavorId : 0;
+        var scoops = product is IceCreamProduct scoped ? scoped.Scoops : 0;
+        var presentation = product is IceCreamProduct served ? served.Presentation.ToString() : "-";
+
+        return new ProductDto(
+            product.Id,
+            product.Code,
+            product.Name,
+            product.ProductKind,
+            detail,
+            product.BasePrice,
+            product.UnitPrice,
+            product.Stock,
+            product.IsActive,
+            flavorId,
+            scoops,
+            presentation);
+    }
+
+    public static CustomerDto ToDto(this Customer customer)
+    {
+        return new CustomerDto(
+            customer.Id,
+            customer.FullName,
+            customer.Code,
+            customer.Phone,
+            customer.Email,
+            customer.CustomerType.ToString(),
+            customer.LoyaltyPoints,
+            customer.DiscountRate);
+    }
+
+    public static SaleLineDto ToDto(this SaleItem item)
+    {
+        return new SaleLineDto(item.ProductId, item.ProductName, item.Quantity, item.UnitPrice, item.LineTotal);
+    }
+
+    public static SaleDto ToDto(this Sale sale)
+    {
+        // El cambio solo existe en pagos en efectivo; con tarjeta queda en cero.
+        var change = sale.Payment is CashPayment cash ? cash.Change : 0m;
+        var method = sale.Payment?.Method ?? "Pending";
+        var paid = sale.Payment?.Amount ?? 0m;
+
+        return new SaleDto(
+            sale.Id,
+            sale.Number,
+            sale.SaleDate,
+            sale.Status.ToString(),
+            sale.Customer?.FullName ?? "Walk-in customer",
+            sale.Employee?.FullName ?? "Unknown",
+            sale.Subtotal,
+            sale.DiscountAmount,
+            sale.Tax,
+            sale.Total,
+            method,
+            paid,
+            change,
+            sale.Items.Select(item => item.ToDto()).ToList());
+    }
+
+    public static CustomerType ParseCustomerType(string? value)
+    {
+        return Enum.TryParse<CustomerType>(value, true, out var parsed) ? parsed : CustomerType.Regular;
+    }
+
+    public static Presentation ParsePresentation(string? value)
+    {
+        return Enum.TryParse<Presentation>(value, true, out var parsed) ? parsed : Presentation.Cup;
+    }
+
+    public static FlavorCategory ParseFlavorCategory(string? value)
+    {
+        return Enum.TryParse<FlavorCategory>(value, true, out var parsed) ? parsed : FlavorCategory.Cream;
+    }
+}

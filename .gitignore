@@ -1,0 +1,25 @@
+## Build results
+bin/
+obj/
+*.user
+*.suo
+
+## Visual Studio
+.vs/
+*.sln.docstates
+
+## Rider / VS Code
+.idea/
+*.swp
+
+## Logs
+*.log
+
+## Local database files
+*.mdf
+*.ldf
+*.sqlite
+
+## OS
+Thumbs.db
+.DS_Store

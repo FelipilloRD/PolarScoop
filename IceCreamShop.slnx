@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/IceCreamShop.Api/IceCreamShop.Api.csproj" />
+    <Project Path="src/IceCreamShop.Application/IceCreamShop.Application.csproj" />
+    <Project Path="src/IceCreamShop.Client/IceCreamShop.Client.csproj" />
+    <Project Path="src/IceCreamShop.ConsoleClient/IceCreamShop.ConsoleClient.csproj" />
+    <Project Path="src/IceCreamShop.Desktop/IceCreamShop.Desktop.csproj" />
+    <Project Path="src/IceCreamShop.Domain/IceCreamShop.Domain.csproj" />
+    <Project Path="src/IceCreamShop.Infrastructure/IceCreamShop.Infrastructure.csproj" />
+  </Folder>
+</Solution>

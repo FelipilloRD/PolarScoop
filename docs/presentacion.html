@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>PolarScoop - Proyecto Final</title>
+<style>
+  :root { --ink:#0f172a; --muted:#64748b; --accent:#0ea5e9; --bg:#f8fafc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+  .slide { display:none; min-height:100vh; padding:6vh 8vw; flex-direction:column; justify-content:center; }
+  .slide.active { display:flex; }
+  h1 { font-size:clamp(2rem,4vw,3.4rem); margin:0 0 .4em; line-height:1.1; }
+  h2 { font-size:clamp(1.4rem,2.4vw,2.2rem); margin:0 0 .8em; color:var(--accent); }
+  p, li { font-size:clamp(1rem,1.5vw,1.45rem); line-height:1.55; }
+  ul { margin:.2em 0; padding-left:1.2em; }
+  li { margin:.35em 0; }
+  .sub { color:var(--muted); font-size:1.1rem; }
+  code { background:#e2e8f0; padding:.1em .35em; border-radius:4px; font-size:.9em; }
+  .frame { border-left:6px solid var(--accent); padding-left:1.2rem; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:2rem; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:1.2rem 1.4rem; box-shadow:0 1px 3px rgba(15,23,42,.06); }
+  .footer { position:fixed; bottom:1rem; right:1.5rem; color:var(--muted); font-size:.9rem; }
+  .hint { position:fixed; bottom:1rem; left:1.5rem; color:var(--muted); font-size:.85rem; }
+  table { border-collapse:collapse; width:100%; font-size:1.05rem; }
+  th, td { text-align:left; padding:.5rem .7rem; border-bottom:1px solid #e2e8f0; }
+  th { color:var(--muted); font-weight:600; }
+  @media print { .slide { display:flex !important; page-break-after:always; min-height:auto; height:100vh; } .hint,.footer{display:none;} }
+</style>
+</head>
+<body>
+
+<section class="slide active">
+  <h1>PolarScoop</h1>
+  <p class="sub">Sistema de Control de Ventas de Helados - Proyecto Final</p>
+  <div class="frame">
+    <p>Luis Felipe Del Rosario Casilla<br>
+    Programacion I - 2026-C-3<br>
+    12 de diciembre de 2026</p>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Idea del proyecto</h2>
+  <ul>
+    <li>Una heladeria vende helados por bolas y bebidas.</li>
+    <li>El control en papel no dice cuanto quedo ni cuanto se vendio.</li>
+    <li>El sistema registra sabores, productos, clientes y ventas.</li>
+    <li>Calcula precio, descuento, ITBIS y cambio en el servidor.</li>
+    <li>Descuenta inventario en la misma operacion del cobro.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Objetivos</h2>
+  <div class="grid">
+    <div class="card">
+      <p><strong>General</strong></p>
+      <p class="sub">Sistema distribuido, en capas y con base de datos, para controlar ventas e inventario.</p>
+    </div>
+    <div class="card">
+      <p><strong>Especificos</strong></p>
+      <ul>
+        <li>Sabores con existencia en bolas</li>
+        <li>Productos con precio calculado</li>
+        <li>Cobro en efectivo y tarjeta</li>
+        <li>Reporte diario y alertas de stock</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Arquitectura</h2>
+  <p>Cliente de consola -> API REST -> Servicios -> Dominio -> EF Core -> SQL Server LocalDB</p>
+  <table>
+    <tr><th>Capa</th><th>Responsabilidad</th></tr>
+    <tr><td>Domain</td><td>Entidades y reglas propias del objeto</td></tr>
+    <tr><td>Application</td><td>Servicios, DTO y sesiones</td></tr>
+    <tr><td>Infrastructure</td><td>EF Core, repositorios, siembra</td></tr>
+    <tr><td>Api</td><td>Endpoints REST y token</td></tr>
+    <tr><td>ConsoleClient</td><td>Caja: login, menus, venta, reportes</td></tr>
+  </table>
+</section>
+
+<section class="slide">
+  <h2>Modelo de clases</h2>
+  <ul>
+    <li><code>Person</code> abstracta -> <code>Customer</code>, <code>Employee</code></li>
+    <li><code>Product</code> abstracta -> <code>IceCreamProduct</code>, <code>Beverage</code></li>
+    <li><code>Payment</code> abstracta -> <code>CashPayment</code>, <code>CardPayment</code></li>
+    <li><code>Sale</code> con <code>SaleItem</code>, y <code>Flavor</code> ligada al helado</li>
+    <li>Interfaz <code>IDiscountable</code> en cliente y empleado</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Clases normales y constructores</h2>
+  <ul>
+    <li><code>Sale</code>, <code>SaleItem</code>, <code>Flavor</code>, <code>Customer</code>, <code>Employee</code></li>
+    <li>Setters privados: nadie cambia un total desde afuera</li>
+    <li>Constructores encadenados con <code>: this(...)</code></li>
+    <li>Cliente basico y cliente con nivel y puntos</li>
+    <li>Helado con y sin sabor asignado</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Clases abstractas y polimorfismo</h2>
+  <ul>
+    <li><code>Person.Role</code> abstracta</li>
+    <li><code>Product.UnitPrice</code>: helado suma bolas y sabor, bebida no</li>
+    <li><code>Product.DecreaseStock</code> virtual: el helado gasta bolas del sabor</li>
+    <li><code>Payment.Fee</code>: efectivo 0, tarjeta 2%</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Sobrecargas</h2>
+  <ul>
+    <li><code>Sale(employeeId)</code> y <code>Sale(employeeId, customerId)</code></li>
+    <li><code>AddItem(product, qty)</code> y <code>AddItem(product, qty, unitPrice)</code></li>
+    <li><code>ApplyDiscount(profile)</code> y <code>ApplyDiscount(rate)</code></li>
+    <li><code>CalculateSubtotal()</code> y <code>CalculateSubtotal(afterDiscount)</code></li>
+    <li>Busquedas: <code>(term)</code>, <code>(term, kind)</code>, <code>(term, kind, take)</code></li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Base de datos</h2>
+  <ul>
+    <li>SQL Server LocalDB, base <code>IceCreamShopDb</code></li>
+    <li>EF Core crea el esquema y siembra datos en la primera corrida</li>
+    <li>Herencia TPH: <code>PersonType</code>, <code>ProductType</code>, <code>PaymentType</code></li>
+    <li>Indices en fecha de venta, codigo de producto, usuario y codigo de persona</li>
+    <li>Una venta completa en una sola transaccion</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Flujo de una venta</h2>
+  <ul>
+    <li>Cajero agrega productos por codigo</li>
+    <li>La API valida stock y recalcula todo</li>
+    <li>Descuento por nivel: 5% frecuente, 10% VIP</li>
+    <li>ITBIS 18%, cambio en efectivo, comision 2% en tarjeta</li>
+    <li>Descuenta producto y bolas del sabor, emite tiquete</li>
+  </ul>
+  <p class="sub">Ejemplo: 2 Vanilla Cup VIP = 230 - 10% + 18% = RD$ 244.26</p>
+</section>
+
+<section class="slide">
+  <h2>Optimizacion</h2>
+  <ul>
+    <li><code>AsNoTracking</code> y contexto en pool</li>
+    <li>Totales persistidos: el reporte suma en SQL</li>
+    <li>Un <code>SaveChanges</code> por venta</li>
+    <li><code>Include</code> para evitar consultas por cada fila</li>
+    <li><code>decimal</code> en todo el dinero</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Cierre</h2>
+  <ul>
+    <li>Sistema funcionando: login, catalogo, venta y reporte</li>
+    <li>POO aplicada en todas las capas</li>
+    <li>Repositorio con README, requerimientos y diseno</li>
+    <li>Proximos pasos: devoluciones, compras y reporte por sabor</li>
+  </ul>
+  <p class="sub">Gracias. Preguntas.</p>
+</section>
+
+<div class="hint">Flechas para navegar - Ctrl+P para imprimir a PDF</div>
+<div class="footer">PolarScoop - Proyecto Final</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let index = 0;
+  const show = (next) => {
+    index = Math.max(0, Math.min(slides.length - 1, next));
+    slides.forEach((slide, position) => slide.classList.toggle('active', position === index));
+  };
+  document.addEventListener('keydown', (event) => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(event.key)) show(index + 1);
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) show(index - 1);
+    if (event.key === 'Home') show(0);
+    if (event.key === 'End') show(slides.length - 1);
+  });
+  document.addEventListener('click', (event) => show(index + (event.clientX > window.innerWidth / 2 ? 1 : -1)));
+</script>
+</body>
+</html>
