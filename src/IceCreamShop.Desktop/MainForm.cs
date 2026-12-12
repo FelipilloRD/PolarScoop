@@ -58,26 +58,33 @@ public sealed class MainForm : Form
         var caption = Theme.Label("Control de Ventas de Helados", Theme.Body, Color.FromArgb(148, 163, 184));
         caption.Location = new Point(26, 44);
 
+        // El bloque de sesion y el boton van anclados a la derecha del encabezado.
+        var sessionBox = new Panel
+        {
+            Dock = DockStyle.Right,
+            Width = 540,
+            Padding = new Padding(0, 17, 0, 17)
+        };
+
         var user = Theme.Label($"Usuario: {session.FullName}", Theme.Body, Color.White);
-        user.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        user.Location = new Point(Width - 620, 16);
+        user.Location = new Point(0, 12);
 
         var role = Theme.Label($"Rol: {session.Role}", Theme.Body, Color.FromArgb(148, 163, 184));
-        role.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        role.Location = new Point(Width - 620, 40);
+        role.Location = new Point(0, 36);
 
         var newSale = Theme.Primary("+ Nueva venta");
-        newSale.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        newSale.Location = new Point(Width - 260, 18);
-        newSale.Size = new Size(150, 40);
+        newSale.Dock = DockStyle.Right;
+        newSale.Width = 150;
         newSale.AutoSize = false;
         newSale.Click += async (_, _) => await OpenSaleAsync();
 
+        sessionBox.Controls.Add(newSale);
+        sessionBox.Controls.Add(user);
+        sessionBox.Controls.Add(role);
+
         header.Controls.Add(title);
         header.Controls.Add(caption);
-        header.Controls.Add(user);
-        header.Controls.Add(role);
-        header.Controls.Add(newSale);
+        header.Controls.Add(sessionBox);
 
         // ---------- Pestanas ----------
         var tabs = new TabControl
