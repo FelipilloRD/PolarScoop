@@ -73,7 +73,7 @@ Fuera de alcance (declarado, no se implementa):
 | Cajero | Empleado de mostrador | Inicia sesión, cobra ventas, consulta catálogo y stock |
 | Supervisor | Empleado con más permisos | Todo lo del cajero y además crea productos, cambia precios |
 | Gerente | Dueño o encargado | Todo lo anterior y además revisa el reporte del día |
-| Cliente | Persona que compra | No usa el sistema; recibe el tiquete |
+| Cliente | Persona que compra | No usa el sistema; recibe el ticket |
 
 ## 6. Requerimientos funcionales
 
@@ -118,14 +118,14 @@ Fuera de alcance (declarado, no se implementa):
 - RF-05.6 Cobrar en efectivo validando que lo recibido cubra el total, y calcular el cambio.
 - RF-05.7 Cobrar con tarjeta registrando los últimos cuatro dígitos y aplicando la comisión del 2%.
 - RF-05.8 Al cobrar, descontar existencia de productos y bolas de sabores.
-- RF-05.9 Emitir un tiquete con número, líneas, descuento, impuesto, total y cambio.
+- RF-05.9 Emitir un ticket con número, líneas, descuento, impuesto, total y cambio.
 - RF-05.10 Una venta cobrada no se puede modificar.
-- RF-05.11 Consultar el detalle de un tiquete ya emitido, con sus productos, cantidades, precios y totales.
+- RF-05.11 Consultar el detalle de un ticket ya emitido, con sus productos, cantidades, precios y totales.
 
 ### RF-06 Consultas y reportes
 
 - RF-06.1 Consultar ventas por fecha.
-- RF-06.2 Ver tablero del día: total vendido, cantidad de tiquetes, promedio por tiquete,
+- RF-06.2 Ver tablero del día: total vendido, cantidad de tickets, promedio por ticket,
   productos activos, alertas de stock y producto más vendido.
 - RF-06.3 Buscar productos por nombre o código.
 - RF-06.4 Buscar clientes por nombre, código o teléfono.
@@ -195,7 +195,7 @@ CU-01 Registrar venta en efectivo
 3. Indica el cliente o deja la venta como cliente de paso.
 4. Agrega productos por código con su cantidad.
 5. Elige efectivo e indica el monto recibido.
-6. El sistema valida, calcula, descuenta inventario y muestra el tiquete.
+6. El sistema valida, calcula, descuenta inventario y muestra el ticket.
 
 CU-02 Registrar venta con tarjeta
 
@@ -212,7 +212,7 @@ CU-04 Revisar el día
 
 1. El gerente inicia sesión.
 2. Abre "Dashboard".
-3. Lee total vendido, tiquetes, promedio, alertas de stock y producto más vendido.
+3. Lee total vendido, tickets, promedio, alertas de stock y producto más vendido.
 
 ## 10. Criterios de aceptación
 

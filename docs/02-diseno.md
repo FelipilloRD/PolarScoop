@@ -317,8 +317,8 @@ sequenceDiagram
     Repo->>Db: UPDATE stock + INSERT venta, lineas y pago (una transaccion)
     Db-->>Servicio: OK
     Servicio-->>Api: SaleDto
-    Api-->>Cliente: 201 Created + tiquete
-    Cliente-->>Cajero: tiquete impreso en pantalla
+    Api-->>Cliente: 201 Created + ticket
+    Cliente-->>Cajero: ticket impreso en pantalla
 ```
 
 ## 5. Secuencia: login y llamada autenticada

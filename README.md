@@ -102,10 +102,10 @@ Credenciales de demostración:
 
 | Pestaña | Contenido |
 |---|---|
-| Tablero | Ventas del día, tiquetes, promedio, productos activos, stock bajo y sabor más vendido |
+| Tablero | Ventas del día, tickets, promedio, productos activos, stock bajo y sabor más vendido |
 | Sabores | Listar, crear, reponer bolas, activar o desactivar |
 | Productos | Buscar, crear helado, crear bebida, reponer, cambiar precio, activar o desactivar |
-| Ventas | Ventas de una fecha con total del día y detalle del tiquete |
+| Ventas | Ventas de una fecha con total del día y detalle del ticket |
 | Clientes | Buscar, crear y subir de nivel |
 
 El alta de cliente pide solo nombre, apellido, teléfono y correo. La heladería no necesita
@@ -113,7 +113,7 @@ cédulas ni documentos, así que el sistema no los pide: el código del cliente 
 `CLI-0002`...) lo asigna el servidor. Los empleados usan `EMP-001`, `EMP-002`.
 
 El botón **+ Nueva venta** abre la caja: catálogo a la izquierda, carrito y cobro a la derecha.
-La venta se confirma contra el servidor y muestra el tiquete.
+La venta se confirma contra el servidor y muestra el ticket.
 
 ### Correr el servidor aparte
 

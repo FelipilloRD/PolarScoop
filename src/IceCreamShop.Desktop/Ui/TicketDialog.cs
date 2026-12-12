@@ -4,7 +4,7 @@ namespace IceCreamShop.Desktop.Ui;
 
 /// <summary>
 /// Detalle de una venta registrada: productos, cantidades, precios y totales.
-/// Solo lee el tiquete que ya devuelve el servidor; no recalcula nada.
+/// Solo lee el ticket que ya devuelve el servidor; no recalcula nada.
 /// </summary>
 public sealed class TicketDialog : Form
 {
@@ -13,7 +13,7 @@ public sealed class TicketDialog : Form
     public TicketDialog(SaleDto sale)
     {
         Theme.Apply(this);
-        Text = $"Tiquete {sale.Number}";
+        Text = $"Ticket {sale.Number}";
         StartPosition = FormStartPosition.CenterParent;
         MinimizeBox = false;
         MaximizeBox = false;
@@ -21,7 +21,7 @@ public sealed class TicketDialog : Form
         MinimumSize = new Size(620, 480);
 
         var header = new Panel { Dock = DockStyle.Top, Height = 74, BackColor = Theme.Ink, Padding = new Padding(20, 0, 20, 0) };
-        var title = Theme.Label($"Tiquete {sale.Number}", new Font("Segoe UI Semibold", 14f), Color.White);
+        var title = Theme.Label($"Ticket {sale.Number}", new Font("Segoe UI Semibold", 14f), Color.White);
         title.Location = new Point(20, 12);
         var subtitle = Theme.Label(
             $"{sale.SaleDate:dd/MM/yyyy HH:mm}  -  {sale.EmployeeName}",
@@ -31,7 +31,7 @@ public sealed class TicketDialog : Form
         header.Controls.Add(title);
         header.Controls.Add(subtitle);
 
-        // Datos de cabecera del tiquete.
+        // Datos de cabecera del ticket.
         var info = new TableLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, ColumnCount = 2, Padding = new Padding(0, 0, 0, 8) };
         info.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 120));
         info.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));

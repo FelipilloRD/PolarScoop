@@ -96,8 +96,8 @@ public sealed class MainForm : Form
         // Tablero
         var cards = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = true, AutoScroll = true };
         cards.Controls.Add(StatCard("Ventas de hoy", out _salesValue));
-        cards.Controls.Add(StatCard("Tiquetes", out _ticketsValue));
-        cards.Controls.Add(StatCard("Promedio por tiquete", out _averageValue));
+        cards.Controls.Add(StatCard("Tickets", out _ticketsValue));
+        cards.Controls.Add(StatCard("Promedio por ticket", out _averageValue));
         cards.Controls.Add(StatCard("Productos activos", out _productsValue));
         cards.Controls.Add(StatCard("Productos con stock bajo", out _lowProductsValue));
         cards.Controls.Add(StatCard("Sabores con stock bajo", out _lowFlavorsValue));
@@ -162,7 +162,7 @@ public sealed class MainForm : Form
             Theme.Label("Fecha:", Theme.BodyBold),
             _salesDate,
             Theme.Secondary("Ver ventas"),
-            Theme.Secondary("Ver tiquete"),
+            Theme.Secondary("Ver ticket"),
             _salesTotal);
         ((Button)salesButtons.Controls[2]).Click += async (_, _) => await RunAsync(LoadSalesAsync);
         ((Button)salesButtons.Controls[3]).Click += (_, _) => ShowTicket();
@@ -255,7 +255,7 @@ public sealed class MainForm : Form
         _lowProductsValue.Text = dashboard.LowStockProducts.ToString();
         _lowFlavorsValue.Text = dashboard.LowStockFlavors.ToString();
         _topValue.Text = dashboard.TopFlavor;
-        Say($"Tablero actualizado: RD$ {dashboard.TodaySales:N2} en {dashboard.TodayTickets} tiquetes.");
+        Say($"Tablero actualizado: RD$ {dashboard.TodaySales:N2} en {dashboard.TodayTickets} tickets.");
     }
 
     private async Task LoadFlavorsAsync()
@@ -314,7 +314,7 @@ public sealed class MainForm : Form
                 $"RD$ {sale.Total:N2}",
                 sale.PaymentMethod);
 
-            // El detalle del tiquete viaja pegado a la fila.
+            // El detalle del ticket viaja pegado a la fila.
             _salesGrid.Rows[index].Tag = sale;
         }
 
